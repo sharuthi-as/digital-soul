@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Soul — Discover Your Aesthetic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --surface2: #111111;
+    --border: #1e1e1e;
+    --border2: #2a2a2a;
+    --text: #ffffff;
+    --text2: #888888;
+    --text3: #444444;
+    --accent: #ffffff;
+    --gold: #c8a96e;
+    --danger: #ff4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 2px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 1px; }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+  @keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+  @keyframes line-grow {
+    from { width: 0; }
+    to   { width: 100%; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+  }
+
+  .animate-fadeup  { animation: fadeUp  0.5s cubic-bezier(0.16,1,0.3,1) both; }
+  .animate-fadein  { animation: fadeIn  0.4s ease both; }
+  .animate-scalein { animation: scaleIn 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.12s; }
+  .d3 { animation-delay: 0.18s; }
+  .d4 { animation-delay: 0.24s; }
+  .d5 { animation-delay: 0.30s; }
+  .d6 { animation-delay: 0.36s; }
+  .d7 { animation-delay: 0.42s; }
+
+  /* ── AUTH ── */
+  #authView {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+  }
+  #authView::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200,169,110,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .auth-box {
+    width: 100%;
+    max-width: 400px;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .auth-brand {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .auth-brand-mark {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-size: 16px;
+    color: var(--gold);
+    animation: float 4s ease-in-out infinite;
+  }
+  .auth-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .auth-brand p {
+    font-size: 0.8rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+  .auth-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .auth-tab {
+    flex: 1;
+    padding: 0.7rem;
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.25s;
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+  }
+  .auth-tab.active { color: var(--text); border-bottom-color: var(--text); }
+  .auth-form { display: none; }
+  .auth-form.active { display: block; }
+  .field { margin-bottom: 1.2rem; }
+  .field label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.5rem;
+  }
+  .field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    outline: none;
+    transition: border-color 0.25s;
+  }
+  .field input:focus { border-bottom-color: var(--text); }
+  .field input::placeholder { color: var(--text3); }
+  .auth-submit {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--text);
+    border: none;
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: opacity 0.2s;
+  }
+  .auth-submit:hover { opacity: 0.85; }
+  .auth-err { color: var(--danger); font-size: 0.78rem; margin-top: 0.5rem; display: none; }
+
+  /* ── APP SHELL ── */
+  #app { display: none; }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(16px);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .logo:hover { opacity: 0.7; }
+  .logo-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  nav { display: flex; gap: 2rem; }
+  .nav-item {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0;
+  }
+  .nav-item:hover { color: var(--text2); }
+  .nav-item.active { color: var(--text); }
+  .header-right { display: flex; align-items: center; gap: 1rem; }
+  .avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: var(--text2);
+    font-weight: 600;
+  }
+  .signout-btn {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .signout-btn:hover { color: var(--text); }
+
+  main { padding-top: 56px; min-height: 100vh; }
+
+  /* ── HOME ── */
+  .home-wrap {
+    min-height: calc(100vh - 56px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .home-bg-lines{
+    display:none;
+}
+  .home-bg-lines span {
+    display: block;
+    position: absolute;
+    background: var(--border);
+    animation: line-grow 2s cubic-bezier(0.16,1,0.3,1) forwards;
+    animation-fill-mode: both;
+  }
+  .hline { height: 1px; left: 0; right: 0; }
+  .vline { width: 1px; top: 0; bottom: 0; }
+  .home-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s both;
+  }
+  .home-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+  }
+  .home-title em {
+    font-style: italic;
+    background: linear-gradient(120deg, #fff 0%, var(--gold) 50%, #fff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+  .home-sub {
+    font-size: 0.9rem;
+    color: var(--text3);
+    max-width: 360px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+  }
+  .home-cta{
+    position:relative;
+    overflow:hidden;
+    padding:1rem 3rem;
+    background:#fff;
+    color:#000;
+    border:none;
+    font-size:.8rem;
+    letter-spacing:3px;
+    font-weight:600;
+    transition:.4s ease;
+    box-shadow:
+        0 0 0 rgba(200,169,110,0);
+}
+  .home-cta:hover{
+    transform:translateY(-4px);
+    box-shadow:
+        0 10px 30px rgba(200,169,110,.2);
+}
+.home-cta::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.5),
+        transparent
+    );
+    transition:.8s;
+}
+.home-cta:hover::before{
+    left:120%;
+}
+  .home-cta-arrow { transition: transform 0.2s; }
+  .home-cta:hover .home-cta-arrow { transform: translateX(3px); }
+  .home-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.5s both;
+  }
+  .home-stat { text-align: center; }
+  .home-stat-num {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }.hero-quote{
+    margin-top:60px;
+    max-width:600px;
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:1.15rem;
+    font-style:italic;
+    color:rgba(255,255,255,.65);
+    line-height:1.8;
+    letter-spacing:.5px;
+}
+  .home-stat-label { font-size: 0.7rem; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── EXPLORE / QUIZ ── */
+  .explore-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+  /* Progress */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .progress-track {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--text);
+    transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .progress-num {
+    font-size: 0.7rem;
+    color: var(--text3);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Question area */
+  #questionWrap {
+    position: relative;
+    min-height: 320px;
+  }
+  .q-block {
+    animation: slideLeft 0.45s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .q-block.going-back {
+    animation: slideRight 0.45s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .q-exiting {
+    animation: fadeIn 0.25s ease reverse both;
+    pointer-events: none;
+  }
+  .q-cat {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .q-cat::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 2.5rem;
+  }
+  /* Choices */
+  .choices { display: flex; flex-direction: column; gap: 0; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: none;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    text-align: left;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .choice:first-child { border-top: 1px solid var(--border); }
+  .choice-letter {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    min-width: 16px;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s;
+  }
+  .choice-text {
+    font-size: 0.95rem;
+    color: var(--text2);
+    line-height: 1.5;
+    transition: color 0.2s;
+    flex: 1;
+  }
+  .choice-arrow {
+    font-size: 0.8rem;
+    color: var(--text3);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .choice:hover .choice-text   { color: var(--text); }
+  .choice:hover .choice-letter { color: var(--text2); }
+  .choice:hover .choice-arrow  { opacity: 1; transform: translateX(0); }
+  /* selected state */
+  .choice.selected .choice-letter { color: var(--gold); }
+  .choice.selected .choice-text   { color: var(--text); }
+  .choice.selected .choice-arrow  { opacity: 1; color: var(--gold); transform: translateX(0); }
+  .choice-ripple {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.025), transparent);
+    animation: shimmer 0.5s ease both;
+  }
+
+  /* Back nav */
+  .q-nav-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+  }
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .back-btn:hover { color: var(--text2); }
+  .back-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+  .q-hint {
+    font-size: 0.68rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .q-hint-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--text3);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ── RESULT ── */
+  .result-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .result-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .result-subtitle {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+  .result-portrait {
+    width: 100%;
+    border: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    animation: scaleIn 0.6s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+  }
+  .result-portrait svg { display: block; width: 100%; }
+  .result-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .result-traits {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .trait-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    border: 1px solid var(--border2);
+    padding: 0.3rem 0.7rem;
+  }
+  .result-scores {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+  }
+  .score-item {
+    flex: 1;
+    padding: 1rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .score-item:last-child { border-right: none; }
+  .score-item-letter { font-size: 0.65rem; color: var(--text3); letter-spacing: 0.1em; display: block; margin-bottom: 0.3rem; }
+  .score-item-num { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text); }
+  .score-item.top .score-item-num { color: var(--gold); }
+  .result-compat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .compat-cell {
+    background: var(--bg);
+    padding: 1rem 1.2rem;
+  }
+  .compat-cell-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 0.3rem; }
+  .compat-cell-val { font-size: 0.9rem; color: var(--text); }
+  /* AI insight */
+  .ai-insight-box {
+    border-left: 1px solid var(--gold);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+  }
+  .ai-insight-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ai-loading-spinner {
+    width: 10px; height: 10px;
+    border: 1px solid var(--border2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+  }
+  .ai-insight-text { font-size: 0.95rem; color: var(--text2); line-height: 1.8; font-style: italic; }
+  .result-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .act-btn {
+    padding: 0.65rem 1.2rem;
+    border: 1px solid var(--border2);
+    background: none;
+    color: var(--text2);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .act-btn:hover { color: var(--text); border-color: var(--text); }
+  .act-btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .act-btn.primary:hover { opacity: 0.85; }
+
+  /* Moodboard */
+  .moodboard-title { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); margin-bottom: 0.8rem; }
+  .moodboard {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 2px;
+    margin-bottom: 2rem;
+  }
+  .mood-tile {
+    aspect-ratio: 1;
+    transition: opacity 0.3s;
+  }
+  .mood-tile:hover { opacity: 0.7; }
+
+  /* ── CHATS ── */
+  .chats-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 6rem;
+  }
+  .page-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+  }
+  .danger-text-btn {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .danger-text-btn:hover { color: var(--danger); }
+  .chat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .chat-card-left { display: flex; align-items: center; gap: 1rem; }
+  .chat-emoji { font-size: 1.5rem; }
+  .chat-aesthetic { font-size: 0.95rem; color: var(--text); margin-bottom: 0.2rem; }
+  .chat-meta { font-size: 0.72rem; color: var(--text3); font-variant-numeric: tabular-nums; }
+  .del-btn {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0.3rem;
+  }
+  .del-btn:hover { color: var(--danger); }
+  .empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text3);
+  }
+  .empty-icon { font-size: 2rem; display: block; margin-bottom: 1rem; opacity: 0.3; }
+  .empty-state p { font-size: 0.85rem; }
+  .stats-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stats-label { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); margin-bottom: 1.5rem; }
+  .stat-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+  .stat-name { font-size: 0.8rem; color: var(--text2); width: 140px; flex-shrink: 0; }
+  .stat-bar-track { flex: 1; height: 1px; background: var(--border); position: relative; }
+  .stat-bar-fill { position: absolute; left:0;top:0;bottom:0; background: var(--text); transition: width 1.2s cubic-bezier(0.16,1,0.3,1); }
+  .stat-count { font-size: 0.72rem; color: var(--text3); width: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ── SETTINGS ── */
+  .settings-wrap { max-width: 680px; margin: 0 auto; padding: 3.5rem 2rem 6rem; }
+  .settings-section { margin-bottom: 3rem; }
+  .section-label { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text3); margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+  .settings-row { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+  .settings-row-info {}
+  .settings-row-label { font-size: 0.9rem; color: var(--text); margin-bottom: 0.15rem; }
+  .settings-row-sub { font-size: 0.75rem; color: var(--text3); }
+  .settings-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+    width: 180px;
+    outline: none;
+    text-align: right;
+    transition: border-color 0.2s;
+  }
+  .settings-input:focus { border-bottom-color: var(--text); }
+  .toggle {
+    width: 36px; height: 20px;
+    background: var(--border2);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.25s;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--text); }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 14px; height: 14px;
+    background: var(--bg);
+    border-radius: 50%;
+    transition: transform 0.25s;
+  }
+  .toggle.on::after { transform: translateX(16px); }
+  .color-dots { display: flex; gap: 0.4rem; }
+  .color-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .color-dot.active { border-color: var(--text); }
+  .save-btn {
+    padding: 0.7rem 2rem;
+    background: var(--text);
+    border: none;
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 1rem;
+  }
+  .save-btn:hover { opacity: 0.85; }
+  .danger-btn {
+    background: none;
+    border: 1px solid rgba(255,68,68,0.25);
+    color: var(--danger);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .danger-btn:hover { background: rgba(255,68,68,0.08); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--text);
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    padding: 0.65rem 1.2rem;
+    z-index: 9999;
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.35s;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LIGHT MODE ── */
+  body.light {
+    --bg: #fafafa;
+    --surface: #f0f0f0;
+    --surface2: #e8e8e8;
+    --border: #e0e0e0;
+    --border2: #ccc;
+    --text: #0a0a0a;
+    --text2: #555;
+    --text3: #999;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 0 1rem; }
+    nav .nav-item { font-size: 0.7rem; }
+    nav { gap: 1.2rem; }
+    .home-stats { gap: 1.5rem; }
+    .result-compat { grid-template-columns: 1fr; }
+    .score-item { padding: 0.7rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="authView">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <div class="auth-brand-mark">✦</div>
+      <h1>Digital Soul</h1>
+      <p>Your aesthetic, revealed.</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Sign in</button>
+      <button class="auth-tab" onclick="switchTab('signup')">Create account</button>
+    </div>
+    <div id="loginForm" class="auth-form active">
+      <div class="field"><label>Username</label><input type="text" id="loginUser" placeholder="your name" autocomplete="username"></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password"></div>
+      <p class="auth-err" id="loginErr">Invalid username or password.</p>
+      <button class="auth-submit" onclick="doLogin()">Enter →</button>
+    </div>
+    <div id="signupForm" class="auth-form">
+      <div class="field"><label>Username</label><input type="text" id="suUser" placeholder="choose a name" autocomplete="username"></div>
+      <div class="field"><label>Email</label><input type="email" id="suEmail" placeholder="your@email.com" autocomplete="email"></div>
+      <div class="field"><label>Password</label><input type="password" id="suPass" placeholder="min. 6 characters" autocomplete="new-password"></div>
+      <p class="auth-err" id="signupErr"></p>
+      <button class="auth-submit" onclick="doSignup()">Begin →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-dot"></div>
+      Digital Soul
+    </div>
+    <nav>
+      <button class="nav-item active" id="nav-home" onclick="showPage('home')">Home</button>
+      <button class="nav-item" id="nav-explore" onclick="showPage('explore')">Explore</button>
+      <button class="nav-item" id="nav-chats" onclick="showPage('chats')">History</button>
+      <button class="nav-item" id="nav-settings" onclick="showPage('settings')">Settings</button>
+    </nav>
+    <div class="header-right">
+      <div class="avatar" id="userAvatar">?</div>
+      <button class="signout-btn" onclick="doLogout()">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <div id="page-home" class="view active">
+      <div class="home-wrap">
+        <div class="home-bg-lines">
+          <span class="hline" style="top:30%;animation-delay:0.2s"></span>
+          <span class="hline" style="top:70%;animation-delay:0.4s"></span>
+          <span class="vline" style="left:20%;animation-delay:0.3s"></span>
+          <span class="vline" style="left:80%;animation-delay:0.5s"></span>
+        </div>
+        <p class="home-eyebrow">Aesthetic Discovery Engine</p>
+        <h1 class="home-title">What is your<br><em>Digital Soul?</em></h1>
+        <p class="home-sub">One glimpse into your inner universe</p>
+        <button class="home-cta" onclick="showPage('explore')">
+          Begin Exploration
+          <span class="home-cta-arrow">→</span>
+        </button>
+        <div class="hero-quote">
+    Find the patterns hidden beneath your thoughts
+</div>
+      </div>
+    </div>
+
+    <!-- EXPLORE -->
+    <div id="page-explore" class="view">
+      <div class="explore-wrap">
+        <div class="progress-row">
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+          <span class="progress-num" id="progressNum">0 / 15</span>
+        </div>
+        <div id="questionWrap"></div>
+      </div>
+    </div>
+
+    <!-- CHATS -->
+    <div id="page-chats" class="view">
+      <div class="chats-wrap">
+        <div class="page-header">
+          <h2 class="page-title">Your explorations</h2>
+          <button class="danger-text-btn" onclick="clearAll()">Clear all</button>
+        </div>
+        <div id="chatList"></div>
+        <div id="statsSection" style="display:none" class="stats-section">
+          <p class="stats-label">Aesthetic profile</p>
+          <div id="statsContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="page-settings" class="view">
+      <div class="settings-wrap">
+        <div class="page-header" style="margin-bottom:2rem">
+          <h2 class="page-title">Settings</h2>
+        </div>
+        <div class="settings-section">
+          <p class="section-label">Profile</p>
+          <div class="settings-row">
+            <div class="settings-row-info"><p class="settings-row-label">Username</p><p class="settings-row-sub">Your display name</p></div>
+            <input type="text" class="settings-input" id="settingsUsername">
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><p class="settings-row-label">Latest aesthetic</p></div>
+            <span id="settingsAesthetic" style="font-size:0.85rem;color:var(--gold)">—</span>
+          </div>
+        </div>
+        <div class="settings-section">
+          <p class="section-label">Appearance</p>
+          <div class="settings-row">
+            <div class="settings-row-info"><p class="settings-row-label">Light mode</p><p class="settings-row-sub">Switch to light reading</p></div>
+            <div class="toggle" id="lightToggle" onclick="toggleLight()"></div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><p class="settings-row-label">Accent color</p></div>
+            <div class="color-dots">
+              <div class="color-dot active" style="background:#c8a96e" onclick="setAccent('#c8a96e',this)"></div>
+              <div class="color-dot" style="background:#7a9e82" onclick="setAccent('#7a9e82',this)"></div>
+              <div class="color-dot" style="background:#9e7a8a" onclick="setAccent('#9e7a8a',this)"></div>
+              <div class="color-dot" style="background:#7a8a9e" onclick="setAccent('#7a8a9e',this)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <p class="section-label">Data</p>
+          <div class="settings-row">
+            <div class="settings-row-info"><p class="settings-row-label">Export history</p><p class="settings-row-sub">Download as JSON</p></div>
+            <button class="danger-btn" style="color:var(--text);border-color:var(--border2)" onclick="exportData()">Export</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><p class="settings-row-label">Delete account</p><p class="settings-row-sub">Removes all data permanently</p></div>
+            <button class="danger-btn" onclick="deleteAcct()">Delete</button>
+          </div>
+        </div>
+        <button class="save-btn" onclick="saveSettings()">Save settings</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Digital Soul</span>
+    <span>All explorations are private</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const QUESTIONS = [
+  {cat:"Environment",text:"Your ideal environment is…",choices:[
+    {l:"A",t:"A candle-lit library with dust floating in golden light"},
+    {l:"B",t:"A neon city street at 2AM with rain reflecting signs"},
+    {l:"C",t:"A sunlit meadow with wildflowers and a soft breeze"},
+    {l:"D",t:"A glitchy digital space with holograms and cascading code"},
+    {l:"E",t:"A vintage bedroom filled with faded posters and nostalgia"}
+  ]},
+  {cat:"Color palette",text:"Your inner color palette feels like…",choices:[
+    {l:"A",t:"Deep browns, dark greens, and rich burgundy"},
+    {l:"B",t:"Electric pink, cyan blue, and acid purple"},
+    {l:"C",t:"Soft pastels, cream whites, and baby blue skies"},
+    {l:"D",t:"Pure black, cold silver, and iridescent chrome"},
+    {l:"E",t:"Warm sunset orange and sun-faded denim"}
+  ]},
+  {cat:"Soundtrack",text:"Your life's soundtrack plays…",choices:[
+    {l:"A",t:"Classical piano or brooding cinematic instrumental"},
+    {l:"B",t:"Driving synthwave and pulsing electronic beats"},
+    {l:"C",t:"Whispered indie folk and gentle acoustic pop"},
+    {l:"D",t:"Hyperpop, glitch, and digital chaos"},
+    {l:"E",t:"Nostalgic 2000s pop hits you know every word to"}
+  ]},
+  {cat:"Fashion",text:"Your fashion energy radiates…",choices:[
+    {l:"A",t:"Tailored blazers, leather-bound books, structured elegance"},
+    {l:"B",t:"Worn leather jackets, fishnet, and bold statements"},
+    {l:"C",t:"Flowy linen dresses, soft layers, and pressed flowers"},
+    {l:"D",t:"Sleek futuristic fits, metallic accents, minimalist tech"},
+    {l:"E",t:"Oversized hoodies, retro band tees, and chunky sneakers"}
+  ]},
+  {cat:"Time of day",text:"You feel most alive…",choices:[
+    {l:"A",t:"Early morning with coffee, silence, and golden light"},
+    {l:"B",t:"At midnight when the city feels electric"},
+    {l:"C",t:"Golden hour just before the sun disappears"},
+    {l:"D",t:"At 3AM when reality feels soft and surreal"},
+    {l:"E",t:"A chaotic afternoon surrounded by friends and laughter"}
+  ]},
+  {cat:"Dream hobby",text:"Your ideal way to spend a free afternoon…",choices:[
+    {l:"A",t:"Annotating a classic novel with a fountain pen"},
+    {l:"B",t:"Exploring an abandoned building with a camera"},
+    {l:"C",t:"Baking sourdough and tending to your plant family"},
+    {l:"D",t:"Building a digital world or writing experimental code"},
+    {l:"E",t:"Curating the perfect nostalgic playlist for a road trip"}
+  ]},
+  {cat:"Social energy",text:"In a group of people, you are…",choices:[
+    {l:"A",t:"The quiet intellectual who speaks rarely but deeply"},
+    {l:"B",t:"The mysterious one who disappears and reappears"},
+    {l:"C",t:"The soft comfort person everyone feels safe around"},
+    {l:"D",t:"The chaotic genius with ideas nobody else understands yet"},
+    {l:"E",t:"The nostalgic storyteller who remembers everything fondly"}
+  ]},
+  {cat:"Cinema",text:"Your ideal movie night features…",choices:[
+    {l:"A",t:"A psychological period drama set in fog and candlelight"},
+    {l:"B",t:"A gritty sci-fi thriller with a haunting score"},
+    {l:"C",t:"A soft romance set in a countryside cottage"},
+    {l:"D",t:"A mind-bending cyberpunk dystopia"},
+    {l:"E",t:"A coming-of-age teen film that makes you cry at the end"}
+  ]},
+  {cat:"Living space",text:"Your dream room contains…",choices:[
+    {l:"A",t:"Floor-to-ceiling bookshelves and a leather reading chair"},
+    {l:"B",t:"LED strips, band posters, and a curated chaos of objects"},
+    {l:"C",t:"Hanging plants, fairy lights, and hand-thrown pottery"},
+    {l:"D",t:"Dual monitors, dark walls, and ambient tech lighting"},
+    {l:"E",t:"Polaroids, ticket stubs, and a wall of memories"}
+  ]},
+  {cat:"Philosophy",text:"You want your life to feel like…",choices:[
+    {l:"A",t:"A classic novel with footnotes and hidden meanings"},
+    {l:"B",t:"A futuristic rebellion against everything mundane"},
+    {l:"C",t:"A soft fairytale unfolding in real time"},
+    {l:"D",t:"A digital revolution you're quietly architecting"},
+    {l:"E",t:"A bittersweet montage of moments you never want to forget"}
+  ]},
+  {cat:"Nature",text:"Your relationship with the natural world looks like…",choices:[
+    {l:"A",t:"Autumn forests with amber leaves and old stone paths"},
+    {l:"B",t:"Urban rooftops at night — the city is your nature"},
+    {l:"C",t:"Lush cottage gardens full of herbs and wildflowers"},
+    {l:"D",t:"Nature is a simulation — you prefer constructed environments"},
+    {l:"E",t:"Warm summers at the lake where every day felt infinite"}
+  ]},
+  {cat:"Core fear",text:"Your deepest fear is…",choices:[
+    {l:"A",t:"Mediocrity and the slow death of intellectual curiosity"},
+    {l:"B",t:"Conforming, becoming ordinary, losing your edge"},
+    {l:"C",t:"Losing the people and places that make you feel safe"},
+    {l:"D",t:"Being left behind as the world accelerates past you"},
+    {l:"E",t:"Forgetting — the fading of memories and feelings"}
+  ]},
+  {cat:"Creative medium",text:"If you created art, it would be…",choices:[
+    {l:"A",t:"Handwritten poetry or a self-published literary journal"},
+    {l:"B",t:"Dark photographic essays or experimental zines"},
+    {l:"C",t:"Watercolor illustrations of quiet domestic scenes"},
+    {l:"D",t:"Generative digital art or interactive installations"},
+    {l:"E",t:"Scrapbooks, collages, and hand-edited film photographs"}
+  ]},
+  {cat:"One word",text:"One word lives at the center of your soul…",choices:[
+    {l:"A",t:"Melancholy — there is beauty in sorrow"},
+    {l:"B",t:"Voltage — energy that cannot be contained"},
+    {l:"C",t:"Tender — soft, gentle, and deeply felt"},
+    {l:"D",t:"Anomaly — you exist outside every expected pattern"},
+    {l:"E",t:"Remember — you collect feelings like photographs"}
+  ]},
+  {cat:"Legacy",text:"When you leave a room, people remember you as…",choices:[
+    {l:"A",t:"The one who said something that stayed with them for years"},
+    {l:"B",t:"The one who made everything feel more alive and dangerous"},
+    {l:"C",t:"The one who made them feel truly seen and warm"},
+    {l:"D",t:"The one who seemed to already be living in the future"},
+    {l:"E",t:"The one who reminded them of everything good that came before"}
+  ]}
+];
+
+const AESTHETICS = {
+  A:{name:"Dark Academia",fullName:"Dark Academia Core",emoji:"📚",
+    desc:"You are drawn to the beauty of knowledge, candlelit libraries, and the romance of intellectual pursuit. Your soul lives in old books, classical music, and the golden haze of late-autumn afternoons. You find philosophy in a crumbling archive, poetry in silence, and tragedy in beauty.",
+    traits:["Introspective","Melancholic","Intellectual","Romantic","Timeless"],
+    compat:{kin:"Cottagecore",gift:"Depth of thought",shadow:"Overthinking",opposite:"Y2K Nostalgic"},
+    colors:["#29180E","#3d2515","#594B42","#1B0F07","#7E6856","#100603","#c4a882","#2a1a10","#4a3528"]
+  },
+  B:{name:"Grunge / Nightcore",fullName:"Grunge & Nightcore Energy",emoji:"⚡",
+    desc:"You thrive in the electric chaos of the night — neon reflections, loud music, and the raw energy of rebellion. You live between midnight and 3AM, where the world finally wakes up. You are voltage personified, and ordinary is the only thing that truly frightens you.",
+    traits:["Magnetic","Rebellious","Electric","Intense","Untamed"],
+    compat:{kin:"Cybercore",gift:"Raw energy",shadow:"Restlessness",opposite:"Cottagecore"},
+    colors:["#1a0a20","#2d1040","#4a0060","#0f0f1a","#300040","#1f0030","#6600aa","#150020","#350055"]
+  },
+  C:{name:"Cottagecore",fullName:"Cottagecore / Softcore",emoji:"🌿",
+    desc:"You are a soul of gentle warmth — wildflowers, fresh bread, and afternoon light through linen curtains. You find magic in the small, tender moments that most people walk past. You are the comfort everyone needs and rarely finds. Your presence is a warm cup of tea on a cold day.",
+    traits:["Nurturing","Gentle","Grounded","Intuitive","Warm"],
+    compat:{kin:"Dark Academia",gift:"Making people feel safe",shadow:"Avoiding the difficult",opposite:"Cybercore"},
+    colors:["#c8d8b0","#a8c090","#d4c4a0","#e8d8c0","#b0c8a0","#c0b890","#d8e0c0","#b8a880","#e0d4b0"]
+  },
+  D:{name:"Cybercore",fullName:"Cybercore / Digital Futurism",emoji:"🤖",
+    desc:"You are a glitch in the matrix — living between code and consciousness, dreaming in algorithms. You see the future before it arrives and quietly reshape reality with digital hands. Anomaly is not an insult to you; it is your highest compliment. You don't fit the pattern because you are building the next one.",
+    traits:["Visionary","Analytical","Anomalous","Precise","Restless"],
+    compat:{kin:"Grunge/Nightcore",gift:"Seeing what's coming",shadow:"Emotional distance",opposite:"Cottagecore"},
+    colors:["#0a1a20","#001525","#0a2a35","#051015","#002030","#0f2535","#00334a","#001020","#003545"]
+  },
+  E:{name:"Y2K / Nostalgic",fullName:"Y2K & Nostalgic Core",emoji:"📼",
+    desc:"You carry the warmth of a thousand memories — polaroids, faded denim, and the sound of songs you forgot you knew by heart. Your aesthetic is a love letter to everything that was. You don't live in the past — you've learned to carry it forward like a lantern, lighting what comes next.",
+    traits:["Sentimental","Warm","Storytelling","Empathetic","Collector of Moments"],
+    compat:{kin:"Cottagecore",gift:"Making memories feel eternal",shadow:"Nostalgia as escape",opposite:"Cybercore"},
+    colors:["#c07040","#a05030","#d08050","#b06040","#e09060","#804020","#c08060","#905040","#d09070"]
+  }
+};
+
+const PORTRAITS = {
+  A:`<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d0603"/><stop offset="100%" stop-color="#1e0f08"/></linearGradient>
+      <radialGradient id="candleG" cx="50%" cy="60%" r="50%"><stop offset="0%" stop-color="#e08020" stop-opacity=".22"/><stop offset="100%" stop-color="#e08020" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="600" height="260" fill="url(#bgA)"/>
+    <rect width="600" height="260" fill="url(#candleG)"/>
+    <!-- Shelves -->
+    <rect x="0" y="55" width="600" height="4" fill="#2a1a0e" opacity=".8"/>
+    <rect x="0" y="135" width="600" height="4" fill="#2a1a0e" opacity=".8"/>
+    <rect x="0" y="215" width="600" height="4" fill="#2a1a0e" opacity=".8"/>
+    <!-- Book row 1 -->
+    <rect x="10" y="18" width="14" height="35" fill="#3d2010"/><rect x="26" y="20" width="11" height="33" fill="#594B42"/><rect x="39" y="15" width="16" height="38" fill="#2a1510"/><rect x="57" y="22" width="10" height="31" fill="#7E6856"/><rect x="69" y="18" width="13" height="35" fill="#c4a882" opacity=".5"/><rect x="84" y="20" width="11" height="33" fill="#3d2010"/><rect x="97" y="16" width="15" height="37" fill="#594B42"/><rect x="114" y="22" width="9" height="31" fill="#7E6856" opacity=".7"/>
+    <rect x="150" y="18" width="13" height="35" fill="#3d2010"/><rect x="165" y="20" width="11" height="33" fill="#594B42"/><rect x="178" y="16" width="15" height="37" fill="#2a1510"/><rect x="195" y="22" width="10" height="31" fill="#c4a882" opacity=".4"/>
+    <rect x="350" y="18" width="14" height="35" fill="#594B42"/><rect x="366" y="20" width="11" height="33" fill="#3d2010"/><rect x="379" y="16" width="15" height="37" fill="#7E6856"/><rect x="396" y="22" width="10" height="31" fill="#2a1510"/><rect x="408" y="18" width="13" height="35" fill="#c4a882" opacity=".45"/><rect x="423" y="20" width="11" height="33" fill="#594B42"/><rect x="436" y="16" width="14" height="37" fill="#3d2010"/><rect x="452" y="22" width="10" height="31" fill="#7E6856" opacity=".6"/>
+    <rect x="490" y="18" width="13" height="35" fill="#594B42"/><rect x="505" y="20" width="11" height="33" fill="#2a1510"/><rect x="518" y="16" width="15" height="37" fill="#7E6856"/><rect x="535" y="22" width="11" height="31" fill="#c4a882" opacity=".4"/><rect x="548" y="18" width="14" height="35" fill="#3d2010"/><rect x="564" y="20" width="12" height="33" fill="#594B42"/>
+    <!-- Book row 2 -->
+    <rect x="10" y="100" width="12" height="33" fill="#7E6856"/><rect x="24" y="102" width="14" height="31" fill="#3d2010"/><rect x="40" y="98" width="10" height="35" fill="#c4a882" opacity=".4"/><rect x="52" y="102" width="13" height="31" fill="#594B42"/><rect x="67" y="100" width="11" height="33" fill="#2a1510"/>
+    <rect x="200" y="100" width="12" height="33" fill="#594B42"/><rect x="214" y="102" width="10" height="31" fill="#7E6856" opacity=".8"/><rect x="226" y="98" width="14" height="35" fill="#3d2010"/><rect x="242" y="102" width="11" height="31" fill="#c4a882" opacity=".35"/>
+    <rect x="370" y="100" width="12" height="33" fill="#3d2010"/><rect x="384" y="102" width="11" height="31" fill="#7E6856"/><rect x="397" y="98" width="14" height="35" fill="#594B42"/><rect x="413" y="102" width="10" height="31" fill="#2a1510"/><rect x="425" y="100" width="13" height="33" fill="#c4a882" opacity=".4"/>
+    <rect x="490" y="100" width="11" height="33" fill="#594B42"/><rect x="503" y="102" width="13" height="31" fill="#3d2010"/><rect x="518" y="98" width="10" height="35" fill="#7E6856"/><rect x="530" y="102" width="14" height="31" fill="#c4a882" opacity=".35"/>
+    <!-- Candle -->
+    <rect x="292" y="155" width="16" height="55" fill="#e8dcc8" opacity=".9"/>
+    <ellipse cx="300" cy="153" rx="8" ry="4" fill="#c4a882" opacity=".6"/>
+    <ellipse cx="300" cy="146" rx="5" ry="11" fill="#f5a020" opacity=".85"/>
+    <ellipse cx="300" cy="138" rx="3" ry="6" fill="#fff" opacity=".5"/>
+    <ellipse cx="300" cy="146" rx="80" ry="80" fill="url(#candleG)"/>
+    <!-- Dust particles -->
+    <circle cx="170" cy="80" r="1.2" fill="#c4a882" opacity=".3"/>
+    <circle cx="380" cy="65" r="1.5" fill="#c4a882" opacity=".2"/>
+    <circle cx="230" cy="48" r="1" fill="#c4a882" opacity=".25"/>
+    <circle cx="450" cy="75" r="1.2" fill="#c4a882" opacity=".3"/>
+    <circle cx="130" cy="115" r="1" fill="#c4a882" opacity=".2"/>
+    <circle cx="510" cy="110" r="1.5" fill="#c4a882" opacity=".25"/>
+    <!-- Ivy -->
+    <path d="M0 55 Q30 38 60 52 Q90 30 120 45" stroke="#3a5020" stroke-width="1.5" fill="none" opacity=".5"/>
+    <ellipse cx="40" cy="40" rx="9" ry="5" fill="#3a5020" opacity=".4"/>
+    <ellipse cx="80" cy="34" rx="7" ry="4" fill="#2a4015" opacity=".35"/>
+    <path d="M480 55 Q510 38 540 50 Q570 32 600 45" stroke="#3a5020" stroke-width="1.5" fill="none" opacity=".4"/>
+    <!-- Label -->
+    <text x="300" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c4a882" opacity=".5" letter-spacing="4">DARK ACADEMIA CORE</text>
+  </svg>`,
+
+  B:`<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#02000a"/><stop offset="100%" stop-color="#0d0015"/></linearGradient>
+    </defs>
+    <rect width="600" height="260" fill="url(#bgB)"/>
+    <!-- Rain lines -->
+    <line x1="40" y1="0" x2="35" y2="50" stroke="#5a6a8a" stroke-width=".8" opacity=".25"/>
+    <line x1="80" y1="10" x2="75" y2="60" stroke="#5a6a8a" stroke-width=".8" opacity=".2"/>
+    <line x1="120" y1="0" x2="115" y2="55" stroke="#5a6a8a" stroke-width=".8" opacity=".3"/>
+    <line x1="160" y1="5" x2="155" y2="52" stroke="#5a6a8a" stroke-width=".8" opacity=".18"/>
+    <line x1="200" y1="0" x2="195" y2="48" stroke="#5a6a8a" stroke-width=".8" opacity=".25"/>
+    <line x1="240" y1="8" x2="235" y2="55" stroke="#5a6a8a" stroke-width=".8" opacity=".22"/>
+    <line x1="280" y1="0" x2="275" y2="50" stroke="#5a6a8a" stroke-width=".8" opacity=".28"/>
+    <line x1="320" y1="5" x2="315" y2="52" stroke="#5a6a8a" stroke-width=".8" opacity=".2"/>
+    <line x1="360" y1="0" x2="355" y2="48" stroke="#5a6a8a" stroke-width=".8" opacity=".25"/>
+    <line x1="400" y1="10" x2="395" y2="58" stroke="#5a6a8a" stroke-width=".8" opacity=".18"/>
+    <line x1="440" y1="0" x2="435" y2="50" stroke="#5a6a8a" stroke-width=".8" opacity=".28"/>
+    <line x1="480" y1="5" x2="475" y2="52" stroke="#5a6a8a" stroke-width=".8" opacity=".22"/>
+    <line x1="520" y1="0" x2="515" y2="48" stroke="#5a6a8a" stroke-width=".8" opacity=".25"/>
+    <line x1="560" y1="8" x2="555" y2="55" stroke="#5a6a8a" stroke-width=".8" opacity=".2"/>
+    <!-- Building silhouettes -->
+    <rect x="0" y="160" width="60" height="100" fill="#070010"/>
+    <rect x="10" y="130" width="40" height="130" fill="#0a0018"/>
+    <rect x="55" y="170" width="70" height="90" fill="#070010"/>
+    <rect x="75" y="120" width="35" height="140" fill="#0d001e"/>
+    <rect x="110" y="175" width="55" height="85" fill="#070010"/>
+    <rect x="400" y="165" width="60" height="95" fill="#070010"/>
+    <rect x="430" y="135" width="40" height="125" fill="#0a0018"/>
+    <rect x="455" y="175" width="65" height="85" fill="#070010"/>
+    <rect x="490" y="120" width="35" height="140" fill="#0d001e"/>
+    <rect x="520" y="170" width="55" height="90" fill="#070010"/>
+    <rect x="560" y="155" width="40" height="105" fill="#0a0018"/>
+    <!-- Wet street reflection -->
+    <rect x="0" y="200" width="600" height="60" fill="#05000d" opacity=".85"/>
+    <line x1="0" y1="200" x2="600" y2="200" stroke="#1a0030" stroke-width=".5"/>
+    <!-- Neon signs -->
+    <text x="170" y="185" font-family="monospace" font-size="22" fill="#ff00cc" opacity=".95" letter-spacing="1">BAR</text>
+    <text x="170" y="188" font-family="monospace" font-size="22" fill="#ff00cc" opacity=".12" letter-spacing="1">BAR</text>
+    <text x="270" y="170" font-family="monospace" font-size="28" fill="#00eeff" opacity=".9">NEON</text>
+    <text x="270" y="174" font-family="monospace" font-size="28" fill="#00eeff" opacity=".1">NEON</text>
+    <text x="380" y="183" font-family="monospace" font-size="16" fill="#aa00ff" opacity=".95">OPEN</text>
+    <text x="380" y="186" font-family="monospace" font-size="16" fill="#aa00ff" opacity=".12">OPEN</text>
+    <!-- Puddle reflections -->
+    <ellipse cx="225" cy="215" rx="50" ry="7" fill="#ff00cc" opacity=".1"/>
+    <ellipse cx="310" cy="220" rx="45" ry="6" fill="#00eeff" opacity=".08"/>
+    <ellipse cx="400" cy="217" rx="30" ry="5" fill="#aa00ff" opacity=".1"/>
+    <!-- Street lamp -->
+    <line x1="300" y1="40" x2="300" y2="200" stroke="#2a2a3a" stroke-width="2"/>
+    <path d="M300 40 Q320 40 325 55" stroke="#2a2a3a" stroke-width="2" fill="none"/>
+    <circle cx="325" cy="58" r="14" fill="#ffe070" opacity=".7"/>
+    <circle cx="325" cy="58" r="28" fill="#ffe070" opacity=".1"/>
+    <!-- Vertical text on buildings (windows) -->
+    <rect x="20" y="140" width="6" height="4" fill="#ff00cc" opacity=".4"/>
+    <rect x="20" y="150" width="6" height="4" fill="#ff00cc" opacity=".2"/>
+    <rect x="30" y="140" width="6" height="4" fill="#aa00ff" opacity=".3"/>
+    <rect x="470" y="145" width="6" height="4" fill="#00eeff" opacity=".3"/>
+    <rect x="470" y="155" width="6" height="4" fill="#00eeff" opacity=".2"/>
+    <rect x="480" y="145" width="6" height="4" fill="#ff00cc" opacity=".25"/>
+    <text x="300" y="250" text-anchor="middle" font-family="monospace" font-size="9" fill="#aa00ff" opacity=".5" letter-spacing="4">GRUNGE / NIGHTCORE ENERGY</text>
+  </svg>`,
+
+  C:`<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c0d8f0"/><stop offset="50%" stop-color="#e0f0e0"/><stop offset="100%" stop-color="#b8d4a0"/></linearGradient>
+      <radialGradient id="sunC" cx="85%" cy="20%" r="25%"><stop offset="0%" stop-color="#ffe880" stop-opacity=".9"/><stop offset="100%" stop-color="#ffe880" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="600" height="260" fill="url(#skyC)"/>
+    <rect width="600" height="260" fill="url(#sunC)"/>
+    <!-- Clouds -->
+    <ellipse cx="100" cy="50" rx="70" ry="18" fill="white" opacity=".55"/>
+    <ellipse cx="440" cy="40" rx="60" ry="15" fill="white" opacity=".45"/>
+    <ellipse cx="280" cy="65" rx="45" ry="12" fill="white" opacity=".35"/>
+    <!-- Meadow -->
+    <ellipse cx="300" cy="240" rx="320" ry="55" fill="#90b860" opacity=".7"/>
+    <rect x="0" y="210" width="600" height="50" fill="#98c068"/>
+    <!-- Grass detail -->
+    <rect x="0" y="208" width="600" height="5" fill="#80b050" opacity=".5"/>
+    <!-- Cottage -->
+    <rect x="220" y="130" width="160" height="90" fill="#e8d8c0"/>
+    <rect x="200" y="108" width="200" height="32" fill="#c4a87a"/>
+    <polygon points="200,108 400,108 300,68" fill="#a08060"/>
+    <rect x="260" y="155" width="35" height="45" fill="#6a4030" opacity=".75"/>
+    <rect x="305" y="145" width="45" height="35" fill="#a8c8e0" opacity=".7"/>
+    <line x1="305" y1="162" x2="350" y2="162" stroke="#90b0c8" stroke-width="1" opacity=".5"/>
+    <line x1="327" y1="145" x2="327" y2="180" stroke="#90b0c8" stroke-width="1" opacity=".5"/>
+    <!-- Door knob -->
+    <circle cx="292" cy="178" r="2" fill="#c4a870" opacity=".8"/>
+    <!-- Chimney -->
+    <rect x="340" y="58" width="22" height="30" fill="#907050"/>
+    <ellipse cx="351" cy="58" rx="11" ry="4" fill="#7a6040"/>
+    <!-- Wildflowers left -->
+    <line x1="60" y1="215" x2="60" y2="190" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="60" cy="189" r="6" fill="#ffaacc"/>
+    <line x1="85" y1="210" x2="85" y2="188" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="85" cy="187" r="5" fill="#ffeeaa"/>
+    <line x1="110" y1="213" x2="110" y2="191" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="110" cy="190" r="6" fill="#aaddaa"/>
+    <line x1="135" y1="210" x2="135" y2="190" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="135" cy="189" r="5" fill="#ccaaff"/>
+    <line x1="155" y1="214" x2="155" y2="194" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="155" cy="193" r="6" fill="#ffbbaa"/>
+    <!-- Wildflowers right -->
+    <line x1="440" y1="213" x2="440" y2="191" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="440" cy="190" r="6" fill="#ffaacc"/>
+    <line x1="465" y1="210" x2="465" y2="190" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="465" cy="189" r="5" fill="#ffeeaa"/>
+    <line x1="490" y1="214" x2="490" y2="192" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="490" cy="191" r="6" fill="#aaddaa"/>
+    <line x1="515" y1="211" x2="515" y2="191" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="515" cy="190" r="5" fill="#ccaaff"/>
+    <line x1="540" y1="215" x2="540" y2="195" stroke="#6a8050" stroke-width="1.5"/>
+    <circle cx="540" cy="194" r="6" fill="#ffbbaa"/>
+    <!-- Fairy lights -->
+    <path d="M50 88 Q120 100 200 88 Q280 76 360 88 Q440 100 520 88 Q570 82 590 88" stroke="#d4c4a0" stroke-width="1" fill="none" opacity=".7"/>
+    <circle cx="90" cy="92" r="2.5" fill="#fffaaa" opacity=".85"/>
+    <circle cx="170" cy="84" r="2.5" fill="#fffaaa" opacity=".85"/>
+    <circle cx="260" cy="82" r="2.5" fill="#fffaaa" opacity=".85"/>
+    <circle cx="350" cy="88" r="2.5" fill="#fffaaa" opacity=".85"/>
+    <circle cx="440" cy="95" r="2.5" fill="#fffaaa" opacity=".85"/>
+    <circle cx="520" cy="86" r="2.5" fill="#fffaaa" opacity=".85"/>
+    <!-- Sun -->
+    <circle cx="510" cy="38" r="22" fill="#ffe070" opacity=".85"/>
+    <circle cx="510" cy="38" r="34" fill="#ffe070" opacity=".18"/>
+    <text x="300" y="252" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#5a7040" opacity=".7" letter-spacing="4">COTTAGECORE / SOFTCORE</text>
+  </svg>`,
+
+  D:`<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#000a08"/><stop offset="100%" stop-color="#001512"/></linearGradient>
+    </defs>
+    <rect width="600" height="260" fill="url(#bgD)"/>
+    <!-- Grid -->
+    <line x1="0" y1="40" x2="600" y2="40" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="0" y1="80" x2="600" y2="80" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="0" y1="120" x2="600" y2="120" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="0" y1="160" x2="600" y2="160" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="0" y1="200" x2="600" y2="200" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="60" y1="0" x2="60" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="120" y1="0" x2="120" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="180" y1="0" x2="180" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="240" y1="0" x2="240" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="300" y1="0" x2="300" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="360" y1="0" x2="360" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="420" y1="0" x2="420" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="480" y1="0" x2="480" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <line x1="540" y1="0" x2="540" y2="260" stroke="#00ffcc" stroke-width=".3" opacity=".1"/>
+    <!-- Circuit paths -->
+    <path d="M60 80 H180 V120 H300 V80 H420 V120 H540" stroke="#00ffcc" stroke-width="1.2" fill="none" opacity=".45"/>
+    <path d="M60 180 H180 V140 H300 V180 H420 V140 H540" stroke="#0088ff" stroke-width="1.2" fill="none" opacity=".38"/>
+    <path d="M120 40 V80 M120 160 V200 M480 40 V80 M480 160 V200" stroke="#00ffcc" stroke-width=".8" fill="none" opacity=".3"/>
+    <!-- Circuit nodes -->
+    <circle cx="180" cy="80" r="4" fill="#00ffcc" opacity=".7"/>
+    <circle cx="300" cy="80" r="4" fill="#00ffcc" opacity=".7"/>
+    <circle cx="420" cy="80" r="4" fill="#00ffcc" opacity=".7"/>
+    <circle cx="180" cy="180" r="4" fill="#0088ff" opacity=".7"/>
+    <circle cx="300" cy="180" r="4" fill="#0088ff" opacity=".7"/>
+    <circle cx="420" cy="180" r="4" fill="#0088ff" opacity=".7"/>
+    <circle cx="120" cy="40" r="3" fill="#00ffcc" opacity=".5"/>
+    <circle cx="480" cy="40" r="3" fill="#00ffcc" opacity=".5"/>
+    <!-- Central hexagon -->
+    <polygon points="300,80 334,100 334,140 300,160 266,140 266,100" stroke="#00ffcc" stroke-width="2" fill="none" opacity=".65"/>
+    <polygon points="300,90 327,106 327,134 300,150 273,134 273,106" stroke="#00eebb" stroke-width="1" fill="#00ffcc" fill-opacity=".03" opacity=".5"/>
+    <text x="300" y="127" text-anchor="middle" font-family="monospace" font-size="24" fill="#00ffcc" opacity=".85">◈</text>
+    <!-- Corner brackets -->
+    <path d="M20 20 H50 M20 20 V50" stroke="#00ffcc" stroke-width="1.5" fill="none" opacity=".5"/>
+    <path d="M580 20 H550 M580 20 V50" stroke="#00ffcc" stroke-width="1.5" fill="none" opacity=".5"/>
+    <path d="M20 240 H50 M20 240 V210" stroke="#0088ff" stroke-width="1.5" fill="none" opacity=".5"/>
+    <path d="M580 240 H550 M580 240 V210" stroke="#0088ff" stroke-width="1.5" fill="none" opacity=".5"/>
+    <!-- Binary text -->
+    <text x="30" y="130" font-family="monospace" font-size="8" fill="#00ffcc" opacity=".18">01001101 01110101</text>
+    <text x="430" y="130" font-family="monospace" font-size="8" fill="#0088ff" opacity=".15">10110010 00101101</text>
+    <!-- Scan line -->
+    <rect x="0" y="128" width="600" height="2" fill="#00ffcc" opacity=".05"/>
+    <text x="300" y="252" text-anchor="middle" font-family="monospace" font-size="9" fill="#00ffcc" opacity=".45" letter-spacing="4">CYBERCORE / DIGITAL FUTURISM</text>
+  </svg>`,
+
+  E:`<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgE" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#120800"/><stop offset="100%" stop-color="#1e1000"/></linearGradient>
+    </defs>
+    <rect width="600" height="260" fill="url(#bgE)"/>
+    <!-- Scattered light grain -->
+    <rect width="600" height="260" fill="#a06030" opacity=".03"/>
+    <!-- Polaroid 1 (left, tilted) -->
+    <g transform="rotate(-6,140,130)">
+      <rect x="70" y="65" width="120" height="140" fill="#f5edd8" rx="2"/>
+      <rect x="80" y="75" width="100" height="100" fill="#b06038" opacity=".75"/>
+      <rect x="83" y="78" width="94" height="3" fill="#c87848" opacity=".4"/>
+      <text x="120" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#7a4020" opacity=".8">summer '04</text>
+      <!-- Image hint: sun over water -->
+      <ellipse cx="110" cy="110" rx="20" ry="20" fill="#e09040" opacity=".6"/>
+      <line x1="80" y1="140" x2="180" y2="140" stroke="#8a5028" stroke-width="1" opacity=".3"/>
+    </g>
+    <!-- Polaroid 2 (center) -->
+    <g transform="rotate(2,300,125)">
+      <rect x="230" y="50" width="140" height="165" fill="#f0e8d5" rx="2"/>
+      <rect x="242" y="62" width="116" height="116" fill="#904828" opacity=".8"/>
+      <rect x="245" y="65" width="110" height="3" fill="#b06038" opacity=".4"/>
+      <text x="300" y="198" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a3018">remember this</text>
+      <!-- Image hint: people -->
+      <ellipse cx="275" cy="105" rx="12" ry="12" fill="#c07040" opacity=".5"/>
+      <ellipse cx="325" cy="108" rx="10" ry="10" fill="#a85030" opacity=".5"/>
+      <line x1="242" y1="148" x2="358" y2="148" stroke="#783820" stroke-width=".8" opacity=".25"/>
+    </g>
+    <!-- Polaroid 3 (right, tilted other way) -->
+    <g transform="rotate(7,460,130)">
+      <rect x="400" y="68" width="115" height="138" fill="#ede0cc" rx="2"/>
+      <rect x="410" y="78" width="95" height="96" fill="#7a3818" opacity=".75"/>
+      <rect x="413" y="81" width="89" height="3" fill="#9a5030" opacity=".4"/>
+      <text x="457" y="192" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a3018" opacity=".9">golden hours</text>
+      <!-- Image hint: horizon -->
+      <line x1="410" y1="138" x2="505" y2="138" stroke="#9a5030" stroke-width=".8" opacity=".3"/>
+      <ellipse cx="457" cy="120" rx="30" ry="15" fill="#c07040" opacity=".35"/>
+    </g>
+    <!-- Film strip bottom -->
+    <rect x="0" y="222" width="600" height="38" fill="#0a0500" opacity=".9"/>
+    <rect x="0" y="223" width="600" height="1" fill="#2a1505" opacity=".6"/>
+    <rect x="10" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="50" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="90" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="130" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="170" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="210" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="250" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="290" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="330" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="370" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="410" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="450" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="490" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="530" y="228" width="28" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <rect x="570" y="228" width="22" height="20" rx="2" fill="none" stroke="#2a1008" stroke-width="1"/>
+    <!-- VHS label -->
+    <rect x="225" y="230" width="90" height="16" fill="#150800" rx="1" opacity=".9"/>
+    <text x="270" y="242" text-anchor="middle" font-family="monospace" font-size="7" fill="#b07040" letter-spacing="1">✦ REWIND TO PLAY</text>
+    <text x="300" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#c07040" opacity=".5" letter-spacing="4">Y2K / NOSTALGIC CORE</text>
+  </svg>`
+};
+
+/* ============================================================
+   STATE
+============================================================ */
+let currentUser = null;
+let answers = {};
+let prefs = {};
+
+/* ============================================================
+   STORAGE
+============================================================ */
+const getUsers   = () => JSON.parse(localStorage.getItem('ds_users') || '{}');
+const saveUsers  = u => localStorage.setItem('ds_users', JSON.stringify(u));
+const getUserData= u => JSON.parse(localStorage.getItem('ds_data_' + u) || '{"chats":[]}');
+const saveUData  = (u,d) => localStorage.setItem('ds_data_' + u, JSON.stringify(d));
+
+/* ============================================================
+   AUTH
+============================================================ */
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) =>
+    t.classList.toggle('active', (tab==='login'&&i===0)||(tab==='signup'&&i===1)));
+  document.getElementById('loginForm').classList.toggle('active', tab==='login');
+  document.getElementById('signupForm').classList.toggle('active', tab==='signup');
+}
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const users = getUsers();
+  const err = document.getElementById('loginErr');
+  if (!users[u] || users[u].password !== p) { err.style.display='block'; return; }
+  err.style.display = 'none';
+  currentUser = u;
+  localStorage.setItem('ds_session', u);
+  enterApp();
+}
+
+function doSignup() {
+  const u = document.getElementById('suUser').value.trim();
+  const e = document.getElementById('suEmail').value.trim();
+  const p = document.getElementById('suPass').value;
+  const err = document.getElementById('signupErr');
+  if (!u||!e||!p) { err.textContent='All fields required.'; err.style.display='block'; return; }
+  if (p.length<6) { err.textContent='Password must be 6+ characters.'; err.style.display='block'; return; }
+  const users = getUsers();
+  if (users[u]) { err.textContent='Username already taken.'; err.style.display='block'; return; }
+  users[u] = { password:p, email:e };
+  saveUsers(users);
+  currentUser = u;
+  localStorage.setItem('ds_session', u);
+  enterApp();
+}
+
+function doLogout() {
+  localStorage.removeItem('ds_session');
+  currentUser = null;
+  document.getElementById('authView').style.display = '';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+  switchTab('login');
+}
+
+function enterApp() {
+  document.getElementById('authView').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
+  document.getElementById('settingsUsername').value = currentUser;
+
+  const saved = localStorage.getItem('ds_prefs_' + currentUser);
+  if (saved) {
+    prefs = JSON.parse(saved);
+    if (prefs.light) { document.body.classList.add('light'); document.getElementById('lightToggle').classList.add('on'); }
+    if (prefs.accent) { document.documentElement.style.setProperty('--gold', prefs.accent); }
+  }
+
+  const data = getUserData(currentUser);
+  if (data.chats && data.chats.length > 0)
+    document.getElementById('settingsAesthetic').textContent = data.chats[0].aesthetic;
+
+  showPage('home');
+  initQuiz();
+}
+
+/* ============================================================
+   NAV
+============================================================ */
+function showPage(page) {
+  document.querySelectorAll('#app main .view').forEach(v => v.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + page);
+  if (nb) nb.classList.add('active');
+  if (page === 'chats') renderChats();
+  if (page === 'explore') initQuiz();
+}
+
+/* ============================================================
+   QUIZ — AUTO-ADVANCE
+============================================================ */
+let isTransitioning = false;
+
+function initQuiz() {
+  answers = {};
+  isTransitioning = false;
+  renderQ(0, 'forward');
+}
+
+function renderQ(idx, direction = 'forward') {
+  const total = QUESTIONS.length;
+  const pct = Math.round((idx / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressNum').textContent = idx + ' / ' + total;
+
+  const q = QUESTIONS[idx];
+  const wrap = document.getElementById('questionWrap');
+
+  const dirClass = direction === 'back' ? 'going-back' : '';
+  wrap.innerHTML = `
+    <div class="q-block ${dirClass}">
+      <p class="q-cat">${q.cat}</p>
+      <p class="q-text">${q.text}</p>
+      <div class="choices">
+        ${q.choices.map(c => `
+          <button class="choice ${answers[idx]===c.l?'selected':''}"
+            onclick="selectAndAdvance(${idx},'${c.l}',this)">
+            <span class="choice-letter">${c.l}</span>
+            <span class="choice-text">${c.t}</span>
+            <span class="choice-arrow">→</span>
+          </button>`).join('')}
+      </div>
+      <div class="q-nav-bottom">
+        <button class="back-btn" onclick="goBack(${idx})" ${idx===0?'disabled':''}>← Back</button>
+        <span class="q-hint"><span class="q-hint-dot"></span> Select to continue</span>
+      </div>
+    </div>`;
+}
+
+function selectAndAdvance(idx, letter, btn) {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  // Mark selected
+  document.querySelectorAll('.choice').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[idx] = letter;
+
+  const total = QUESTIONS.length;
+
+  setTimeout(() => {
+    isTransitioning = false;
+    if (idx < total - 1) {
+      renderQ(idx + 1, 'forward');
+    } else {
+      submitQuiz();
+    }
+  }, 420);
+}
+
+function goBack(idx) {
+  if (isTransitioning || idx === 0) return;
+  renderQ(idx - 1, 'back');
+}
+
+/* ============================================================
+   SUBMIT
+============================================================ */
+async function submitQuiz() {
+  const scores = {A:0,B:0,C:0,D:0,E:0};
+  Object.values(answers).forEach(l => scores[l]++);
+  const winner = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+  const ae = AESTHETICS[winner];
+
+  // Save
+  const data = getUserData(currentUser);
+  const chat = { id:Date.now(), aesthetic:ae.fullName, letter:winner, emoji:ae.emoji, scores, timestamp:new Date().toISOString() };
+  data.chats.unshift(chat);
+  saveUData(currentUser, data);
+  document.getElementById('settingsAesthetic').textContent = ae.fullName;
+
+  // Update progress
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressNum').textContent = '15 / 15';
+
+  // Portrait key
+  const pKey = {A:'A',B:'B',C:'C',D:'D',E:'E'}[winner];
+
+  // Scores HTML
+  const topLetter = winner;
+  const scoresHTML = Object.entries(scores).map(([l,s]) =>
+    `<div class="score-item ${l===topLetter?'top':''}">
+      <span class="score-item-letter">${l}</span>
+      <span class="score-item-num">${s}</span>
+    </div>`).join('');
+
+  // Traits
+  const traitsHTML = ae.traits.map(t => `<div class="trait-tag">${t}</div>`).join('');
+
+  // Moodboard
+  const moodHTML = ae.colors.map(c => `<div class="mood-tile" style="background:${c}"></div>`).join('');
+
+  document.getElementById('questionWrap').innerHTML = `
+    <div class="result-wrap">
+      <p class="result-eyebrow animate-fadeup d1">Your aesthetic is</p>
+      <h2 class="result-title animate-fadeup d2">${ae.name}</h2>
+      <p class="result-subtitle animate-fadeup d3">${ae.fullName}</p>
+      <div class="result-portrait animate-fadeup d2">${PORTRAITS[pKey]}</div>
+      <p class="result-desc animate-fadeup d3">${ae.desc}</p>
+      <div class="result-traits animate-fadeup d4">${traitsHTML}</div>
+      <div class="result-scores animate-fadeup d4">${scoresHTML}</div>
+      <div class="result-compat animate-fadeup d5">
+        <div class="compat-cell"><p class="compat-cell-label">Soul kin</p><p class="compat-cell-val">${ae.compat.kin}</p></div>
+        <div class="compat-cell"><p class="compat-cell-label">Your gift</p><p class="compat-cell-val">${ae.compat.gift}</p></div>
+        <div class="compat-cell"><p class="compat-cell-label">Shadow side</p><p class="compat-cell-val">${ae.compat.shadow}</p></div>
+        <div class="compat-cell"><p class="compat-cell-label">Opposite</p><p class="compat-cell-val">${ae.compat.opposite}</p></div>
+      </div>
+      <div class="ai-insight-box animate-fadeup d6" id="aiInsight">
+        <p class="ai-insight-label"><span class="ai-loading-spinner"></span> Generating your personal reading…</p>
+        <p class="ai-insight-text" id="aiText"></p>
+      </div>
+      <p class="moodboard-title animate-fadeup d6">Aesthetic palette</p>
+      <div class="moodboard animate-fadeup d6">${moodHTML}</div>
+      <div class="result-actions animate-fadeup d7">
+        <button class="act-btn primary" onclick="initQuiz()">Retake quiz</button>
+        <button class="act-btn" onclick="copyResult('${ae.fullName}')">Copy result</button>
+        <button class="act-btn" onclick="showPage('chats')">View history</button>
+      </div>
+    </div>`;
+
+  await generateInsight(ae, scores);
+}
+
+async function generateInsight(ae, scores) {
+  const answerSummary = Object.entries(answers).map(([i,l]) => {
+    const q = QUESTIONS[parseInt(i)];
+    const c = q.choices.find(ch => ch.l === l);
+    return `${q.cat}: ${c ? c.t : ''}`;
+  }).join('\n');
+
+  const prompt = `You are a poetic aesthetic personality analyst. Write a SHORT personal insight (exactly 2 sentences, max 55 words total) for someone whose Digital Soul aesthetic is "${ae.fullName}". Their dominant traits are: ${ae.traits.slice(0,3).join(', ')}.
+
+Their quiz answers:
+${answerSummary}
+
+Write in second person ("You..."). Be specific, poetic, and emotionally resonant. Do NOT repeat the aesthetic name. Return ONLY the 2-sentence insight.`;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data = await resp.json();
+    const insight = data.content && data.content[0] ? data.content[0].text.trim() : null;
+    if (insight) {
+      document.getElementById('aiInsight').innerHTML = `
+        <p class="ai-insight-label">✦ Your personal reading</p>
+        <p class="ai-insight-text">${insight}</p>`;
+    } else throw new Error();
+  } catch(e) {
+    document.getElementById('aiInsight').innerHTML = `
+      <p class="ai-insight-label">✦ Your personal reading</p>
+      <p class="ai-insight-text">Your soul carries a rare kind of depth — the kind that turns ordinary moments into something worth remembering forever.</p>`;
+  }
+}
+
+function copyResult(name) {
+  navigator.clipboard.writeText('My Digital Soul aesthetic is: ' + name + ' — discovered on Digital Soul')
+    .then(() => showToast('Copied to clipboard'));
+}
+
+/* ============================================================
+   CHATS
+============================================================ */
+function renderChats() {
+  const data = getUserData(currentUser);
+  const list = document.getElementById('chatList');
+  const stats = document.getElementById('statsSection');
+
+  if (!data.chats || data.chats.length === 0) {
+    list.innerHTML = `<div class="empty-state"><span class="empty-icon">✦</span><p>No explorations yet.</p></div>`;
+    stats.style.display = 'none';
+    return;
+  }
+
+  list.innerHTML = data.chats.map((c,i) => {
+    const date = new Date(c.timestamp).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    const time = new Date(c.timestamp).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="chat-card" style="animation-delay:${i*0.05}s">
+      <div class="chat-card-left">
+        <span class="chat-emoji">${c.emoji}</span>
+        <div>
+          <p class="chat-aesthetic">${c.aesthetic}</p>
+          <p class="chat-meta">${date} · ${time}</p>
+        </div>
+      </div>
+      <button class="del-btn" onclick="deleteChat(${c.id})">✕</button>
+    </div>`;
+  }).join('');
+
+  // Stats
+  const tallies = {A:0,B:0,C:0,D:0,E:0};
+  const names = {A:'Dark Academia',B:'Grunge/Nightcore',C:'Cottagecore',D:'Cybercore',E:'Y2K Nostalgic'};
+  data.chats.forEach(c => tallies[c.letter]++);
+  const max = Math.max(...Object.values(tallies)) || 1;
+  document.getElementById('statsContent').innerHTML = Object.entries(tallies).map(([l,count]) => `
+    <div class="stat-row">
+      <span class="stat-name">${names[l]}</span>
+      <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${Math.round((count/max)*100)}%"></div></div>
+      <span class="stat-count">${count}</span>
+    </div>`).join('');
+  stats.style.display = 'block';
+}
+
+function deleteChat(id) {
+  const data = getUserData(currentUser);
+  data.chats = data.chats.filter(c => c.id !== id);
+  saveUData(currentUser, data);
+  renderChats();
+  showToast('Removed');
+}
+
+function clearAll() {
+  if (!confirm('Clear all exploration history?')) return;
+  const data = getUserData(currentUser);
+  data.chats = [];
+  saveUData(currentUser, data);
+  renderChats();
+  showToast('History cleared');
+}
+
+/* ============================================================
+   SETTINGS
+============================================================ */
+function toggleLight() {
+  const el = document.getElementById('lightToggle');
+  el.classList.toggle('on');
+  document.body.classList.toggle('light');
+  prefs.light = el.classList.contains('on');
+}
+
+function setAccent(color, dot) {
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  dot.classList.add('active');
+  document.documentElement.style.setProperty('--gold', color);
+  prefs.accent = color;
+}
+
+function saveSettings() {
+  const newName = document.getElementById('settingsUsername').value.trim();
+  if (newName && newName !== currentUser) {
+    const users = getUsers();
+    if (users[newName]) { showToast('Username taken'); return; }
+    const data = getUserData(currentUser);
+    users[newName] = users[currentUser];
+    delete users[currentUser];
+    saveUsers(users);
+    saveUData(newName, data);
+    localStorage.removeItem('ds_data_' + currentUser);
+    currentUser = newName;
+    localStorage.setItem('ds_session', newName);
+    document.getElementById('userAvatar').textContent = newName.charAt(0).toUpperCase();
+  }
+  localStorage.setItem('ds_prefs_' + currentUser, JSON.stringify(prefs));
+  showToast('Settings saved');
+}
+
+function exportData() {
+  const data = getUserData(currentUser);
+  const blob = new Blob([JSON.stringify(data.chats, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'digital-soul-history.json'; a.click();
+  URL.revokeObjectURL(url);
+  showToast('Exported');
+}
+
+function deleteAcct() {
+  if (!confirm('Delete your account and all data permanently?')) return;
+  const users = getUsers();
+  delete users[currentUser];
+  saveUsers(users);
+  localStorage.removeItem('ds_data_' + currentUser);
+  localStorage.removeItem('ds_prefs_' + currentUser);
+  doLogout();
+}
+
+/* ============================================================
+   TOAST
+============================================================ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+window.onload = () => {
+  const session = localStorage.getItem('ds_session');
+  if (session && getUsers()[session]) {
+    currentUser = session;
+    enterApp();
+  }
+};
+</script>
+</body>
+</html>
